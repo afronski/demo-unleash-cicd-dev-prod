@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 FROM node:26-slim AS builder
 WORKDIR /app
-RUN corepack enable
+RUN npm install -g corepack && corepack enable
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY tsconfig.json ./
