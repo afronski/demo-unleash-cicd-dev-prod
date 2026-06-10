@@ -16,12 +16,18 @@
       body {
         font-family: "Sen", system-ui, sans-serif;
         display: grid;
-        grid-template-rows: 40% 60%;
+        grid-template-rows: 40% 6px 1fr;
         background: #0b0b1a;
         color: #e8e8f5;
       }
       .row { display: grid; min-height: 0; }
-      .row.apps { grid-template-columns: 1fr 1fr; gap: 2px; }
+      .row.apps { grid-template-columns: 1fr 6px 1fr; }
+      .gutter-col, .gutter-row { background: #16162a; z-index: 10; transition: background 0.15s; }
+      .gutter-col { cursor: col-resize; }
+      .gutter-row { cursor: row-resize; }
+      .gutter-col:hover, .gutter-row:hover { background: #6c5ce7; }
+      body.dragging { user-select: none; }
+      body.dragging iframe { pointer-events: none; }
       .pane { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
       .pane-header {
         font-weight: 800;
@@ -49,6 +55,7 @@
         </div>
         <iframe src="__DEV_URL__" title="Development app"></iframe>
       </section>
+      <div class="gutter-col gutter-col-1"></div>
       <section class="pane prod">
         <div class="pane-header">
           <span>Production</span>
@@ -57,6 +64,7 @@
         <iframe src="__PROD_URL__" title="Production app"></iframe>
       </section>
     </div>
+    <div class="gutter-row gutter-row-1"></div>
     <section class="pane unleash row">
       <div class="pane-header">
         <span>Unleash Admin</span>
@@ -64,5 +72,15 @@
       </div>
       <iframe src="__UNLEASH_URL__" title="Unleash admin"></iframe>
     </section>
+    <script src="https://cdn.jsdelivr.net/npm/split-grid/dist/split-grid.js"></script>
+    <script>
+      Split({
+        columnGutters: [{ track: 1, element: document.querySelector(".gutter-col-1") }],
+        rowGutters: [{ track: 1, element: document.querySelector(".gutter-row-1") }],
+        minSize: 120,
+        onDragStart: () => document.body.classList.add("dragging"),
+        onDragEnd: () => document.body.classList.remove("dragging"),
+      });
+    </script>
   </body>
 </html>
