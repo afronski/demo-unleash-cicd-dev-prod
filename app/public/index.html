@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sen:wght@400;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f5f5fa;
+        --surface: #ffffff;
+        --border: #e6e6ef;
+        --text: #1a1a2e;
+        --muted: #6b6b80;
+        --accent: #6c5ce7;
+        --accent-contrast: #ffffff;
+        --code-bg: #f0f0f7;
+      }
+      [data-theme="dark"] {
+        --bg: #0b0b1a;
+        --surface: #16162a;
+        --border: #2a2a44;
+        --text: #e8e8f5;
+        --muted: #9a9ab5;
+        --accent: #a991ff;
+        --accent-contrast: #16162a;
+        --code-bg: #11112099;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Sen", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 2.5rem 1.5rem;
+      }
+      .topbar {
+        width: 100%;
+        max-width: 720px;
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 1rem;
+        min-height: 32px;
+      }
+      #theme-toggle {
+        display: none;
+        cursor: pointer;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-family: inherit;
+        border-radius: 8px;
+        padding: 0.4rem 0.8rem;
+      }
+      .card {
+        width: 100%;
+        max-width: 720px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 2.5rem;
+        box-shadow: 0 12px 32px rgba(20, 20, 60, 0.08);
+      }
+      .env-badge {
+        display: inline-block;
+        font-weight: 800;
+        font-size: 0.85rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 0.35rem 0.9rem;
+        border-radius: 999px;
+        margin-bottom: 1rem;
+      }
+      .env-development { background: #d8f5e3; color: #0f7a44; }
+      .env-production { background: #ede7ff; color: #5b3fd1; }
+      h1 { margin: 0 0 0.25rem; font-size: 2rem; font-weight: 800; }
+      p.lead { margin: 0 0 2rem; color: var(--muted); }
+      #fetch-btn {
+        font-family: inherit;
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: var(--accent-contrast);
+        background: var(--accent);
+        border: none;
+        padding: 1rem 2rem;
+        width: 100%;
+        cursor: pointer;
+        transition: transform 0.08s ease, filter 0.15s ease;
+        border-radius: 4px;
+      }
+      #fetch-btn.rounded { border-radius: 999px; }
+      #fetch-btn.rectangular { border-radius: 0; }
+      #fetch-btn:hover { filter: brightness(1.05); }
+      #fetch-btn:active { transform: translateY(1px); }
+      pre#result {
+        margin: 1.5rem 0 0;
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.25rem;
+        font-family: "SFMono-Regular", ui-monospace, monospace;
+        font-size: 0.9rem;
+        color: var(--text);
+        white-space: pre-wrap;
+        word-break: break-word;
+        min-height: 3rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <button id="theme-toggle" type="button">🌙 Dark</button>
+    </div>
+    <main class="card">
+      <span id="env-badge" class="env-badge env-development">Development</span>
+      <h1 id="title">Development environment</h1>
+      <p class="lead">Click the button to call <code>/metadata</code>.</p>
+      <button id="fetch-btn" class="rectangular" type="button">Fetch metadata</button>
+      <pre id="result">Result will appear here…</pre>
+    </main>
+
+    <script src="/config.js"></script>
+    <script src="https://unpkg.com/unleash-proxy-client@3/build/main.min.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

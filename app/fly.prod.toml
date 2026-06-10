@@ -1,0 +1,20 @@
+app = "demo-cicd-prod"
+primary_region = "waw"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  PORT = "8080"
+  APP_NAME = "demo-cicd-prod"
+  # Non-secret Unleash endpoints. Tokens are set with `flyctl secrets set` (see README).
+  UNLEASH_API_URL = "https://eu.app.unleash-hosted.com/<INSTANCE>/api"
+  UNLEASH_FRONTEND_API_URL = "https://eu.app.unleash-hosted.com/<INSTANCE>/api/frontend"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
