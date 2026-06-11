@@ -32,11 +32,8 @@
   });
 
   // --- Unleash front-end client (feature flags) ---
-  var UnleashClient =
-    window.UnleashClient ||
-    (window.unleashProxyClient && window.unleashProxyClient.UnleashClient) ||
-    (window["unleash-proxy-client"] && window["unleash-proxy-client"].UnleashClient);
-
+  var UnleashClient = unleash.UnleashClient;
+  
   function applyFlags(unleash) {
     // theme-switcher: reveal the light/dark toggle (default light, hidden).
     if (unleash.isEnabled("theme-switcher")) {
