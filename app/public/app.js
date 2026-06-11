@@ -30,31 +30,28 @@
     document.documentElement.setAttribute("data-theme", next);
     toggle.textContent = next === "dark" ? "☀️ Light" : "🌙 Dark";
   });
-
-  // --- Unleash front-end client (feature flags) ---
-  var UnleashClient = unleash.UnleashClient;
   
-  function applyFlags(unleash) {
+  function applyFlags(client) {
     // theme-switcher: reveal the light/dark toggle (default light, hidden).
-    if (unleash.isEnabled("theme-switcher")) {
+    if (client.isEnabled("theme-switcher")) {
       toggle.style.display = "inline-block";
     }
     // button-style variant: rounded vs rectangular corners.
-    var variant = unleash.getVariant("button-style");
+    var variant = client.getVariant("button-style");
     var shape = variant && variant.enabled && variant.name ? variant.name : "rectangular";
     btn.className = shape === "rounded" ? "rounded" : "rectangular";
   }
 
-  if (UnleashClient && config.url && config.clientKey) {
+  if (unleash && unleash.UnleashClient && config.url && config.clientKey) {
     try {
-      var unleash = new UnleashClient({
+      var client = new unleash.UnleashClient({
         url: config.url,
         clientKey: config.clientKey,
         appName: config.appName || "demo-cicd",
       });
-      unleash.on("ready", function () { applyFlags(unleash); });
-      unleash.on("update", function () { applyFlags(unleash); });
-      unleash.start();
+      client.on("ready", function () { applyFlags(client); });
+      client.on("update", function () { applyFlags(client); });
+      client.start();
     } catch (e) {
       console.warn("Unleash front-end client failed to start", e);
     }
