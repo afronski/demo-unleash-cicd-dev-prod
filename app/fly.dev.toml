@@ -9,7 +9,7 @@ primary_region = "arn"
   PORT = "8080"
   APP_NAME = "demo-cicd-dev"
   # Non-secret Unleash endpoints. Tokens are set with `flyctl secrets set` (see README).
-  UNLEASH_API_URL = "https://us.app.unleash-hosted.com/ushosted/api/"
+  UNLEASH_API_URL = "https://us.app.unleash-hosted.com/ushosted/api"
   UNLEASH_FRONTEND_API_URL = "https://us.app.unleash-hosted.com/ushosted/api/frontend"
 
 [http_service]
