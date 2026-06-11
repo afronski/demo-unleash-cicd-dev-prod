@@ -74,13 +74,34 @@
     </section>
     <script src="https://cdn.jsdelivr.net/npm/split-grid/dist/split-grid.js"></script>
     <script>
-      Split({
-        columnGutters: [{ track: 1, element: document.querySelector(".gutter-col-1") }],
-        rowGutters: [{ track: 1, element: document.querySelector(".gutter-row-1") }],
-        minSize: 120,
-        onDragStart: () => document.body.classList.add("dragging"),
-        onDragEnd: () => document.body.classList.remove("dragging"),
-      });
+      (function () {
+        var unleashFrame = document.querySelector(".unleash iframe");
+        var isLocal = false;
+        try {
+          var host = new URL(unleashFrame.src).hostname;
+          isLocal = host === "localhost" || host === "127.0.0.1" || host === "[::1]";
+        } catch (e) { /* malformed URL — treat as remote */ }
+
+        var opts = {
+          columnGutters: [{ track: 1, element: document.querySelector(".gutter-col-1") }],
+          minSize: 120,
+          onDragStart: () => document.body.classList.add("dragging"),
+          onDragEnd: () => document.body.classList.remove("dragging"),
+        };
+
+        if (isLocal) {
+          // Local Unleash can be framed — keep the resizable bottom pane.
+          opts.rowGutters = [{ track: 1, element: document.querySelector(".gutter-row-1") }];
+        } else {
+          // Cloud Unleash blocks framing (same-origin policy): collapse the pane
+          // to just the link bar and disable the row splitter.
+          document.body.style.gridTemplateRows = "1fr 0 auto";
+          unleashFrame.style.display = "none";
+          document.querySelector(".gutter-row-1").style.display = "none";
+        }
+
+        Split(opts);
+      })();
     </script>
   </body>
 </html>

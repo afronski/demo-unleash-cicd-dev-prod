@@ -14,6 +14,7 @@
   // --- Fetch button ---
   var btn = document.getElementById("fetch-btn");
   var result = document.getElementById("result");
+  
   btn.addEventListener("click", function () {
     result.textContent = "Loading…";
     fetch("/metadata")
@@ -24,17 +25,29 @@
 
   // --- Theme switcher ---
   var toggle = document.getElementById("theme-toggle");
+ 
+  function setTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    toggle.textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
+  }
+  
   toggle.addEventListener("click", function () {
     var dark = document.documentElement.getAttribute("data-theme") === "dark";
     var next = dark ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    toggle.textContent = next === "dark" ? "☀️ Light" : "🌙 Dark";
+    setTheme(next);
+    try { localStorage.setItem("theme", next); } catch (e) { /* ignore */ }
   });
   
   function applyFlags(client) {
     // theme-switcher: reveal the light/dark toggle (default light, hidden).
     if (client.isEnabled("theme-switcher")) {
       toggle.style.display = "inline-block";
+      var saved;
+      try { saved = localStorage.getItem("theme"); } catch (e) { /* ignore */ }
+      setTheme(saved === "dark" ? "dark" : "light");
+    } else {
+      toggle.style.display = "none";
+      setTheme("light");
     }
     // button-style variant: rounded vs rectangular corners.
     var variant = client.getVariant("button-style");
